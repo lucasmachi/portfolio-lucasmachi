@@ -1,7 +1,7 @@
 @font-face {
   font-family: 'Copyduck';
-  src: url('/fonts/Copyduck.ttf') format('truetype');
-  font-weight: 400;
+  src: url('/fonts/Copyduck.woff2') format('woff2');
+  font-weight: normal;
   font-style: normal;
   font-display: swap;
 }
