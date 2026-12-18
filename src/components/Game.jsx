@@ -203,14 +203,14 @@ function Game({ perfil = 'friend' }) {
           // Lemos o JSON diretamente, mantendo as posições do Tiled.
           this.load.json('mapa', '/map/cyber_space.tmj')
 
-          this.load.spritesheet('cidade', '/map/tilemap_packed.png', {
+          this.load.spritesheet('cidade', '/map/tilemap_packed.webp', {
             frameWidth: 16,
             frameHeight: 16,
           })
 
           this.load.spritesheet(
             'personagem',
-            `/sprites/spritesheet_${personagem}.png`,
+            `/sprites/spritesheet_${personagem}.webp`,
             {
               frameWidth: 16,
               frameHeight: 16,
@@ -219,7 +219,7 @@ function Game({ perfil = 'friend' }) {
 
           this.load.spritesheet(
             'criador',
-            '/sprites/spritesheet_creator.png',
+            '/sprites/spritesheet_creator.webp',
             {
               frameWidth: 16,
               frameHeight: 16,
@@ -692,7 +692,7 @@ function Game({ perfil = 'friend' }) {
               }}
             >
               <img
-                src="/faceset/faceset_creator.png"
+                src="/faceset/faceset_creator.webp"
                 alt="Lucas Machi"
                 style={{
                   width: 'clamp(64px, 15vw, 128px)',

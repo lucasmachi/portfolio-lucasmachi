@@ -7,13 +7,13 @@ const personagens = [
     id: 'recruiter',
     nome: 'Recruiter',
     texto: 'I am a recruiter',
-    imagem: '/faceset/faceset_recruiter.png',
+    imagem: '/faceset/faceset_recruiter.webp',
   },
   {
     id: 'friend',
     nome: 'Friend',
     texto: 'i am friend',
-    imagem: '/faceset/faceset_friend.png',
+    imagem: '/faceset/faceset_friend.webp',
   },
 ]
 
@@ -59,9 +59,9 @@ function App() {
         loop
         muted={silenciado}
         controls={Boolean(erroAudio)}
-        preload="metadata"
+        preload="none"
       >
-        <source src="/audio/pongmainmenu.wav" type="audio/wav" />
+        <source src="/audio/pongmainmenu.mp3" type="audio/mpeg" />
         Your browser does not support audio playback.
       </audio>
 
