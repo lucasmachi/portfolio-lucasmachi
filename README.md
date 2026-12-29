@@ -42,6 +42,111 @@ The experience was designed to make browsing a portfolio more engaging while kee
 | E | Interact with characters and projects |
 | C | Toggle collision visualization |
 
+## Performance Optimization
+
+Performance optimization was carried out to improve resource loading, reduce asset sizes, and provide a more efficient experience on desktop and mobile devices.
+
+The project was evaluated using Google Lighthouse through Chrome DevTools, with separate desktop and mobile tests.
+
+### Identified Issues
+
+The initial performance analysis revealed opportunities to improve:
+
+- Audio file size and unnecessary early loading.
+- Image asset sizes.
+- Font delivery and loading configuration.
+- Resource loading behavior.
+
+### Implemented Improvements
+
+#### 1. Audio Optimization
+
+The main menu music was changed from WAV to MP3.
+
+- Replaced the WAV reference with `pongmainmenu.mp3`.
+- Updated the MIME type to `audio/mpeg`.
+- Set `preload="none"` to avoid downloading the audio before it is needed.
+
+| Format | Approximate Size |
+|---|---:|
+| WAV | 2.7 MB |
+| MP3 | 169.6 KB |
+
+The audio was tested in Chrome DevTools to confirm that the MP3 loads after user interaction and that playback continues to work correctly.
+
+#### 2. Image Optimization
+
+Seven PNG assets were converted to WebP using lossless compression.
+
+The original PNG files were preserved, and the application references were updated to use the optimized WebP versions.
+
+| Asset | Original PNG | Optimized WebP |
+|---|---:|---:|
+| faceset_creator | 3.19 KB | 0.28 KB |
+| faceset_friend | 3.16 KB | 0.28 KB |
+| faceset_recruiter | 3.29 KB | 0.32 KB |
+| tilemap_packed | 4.92 KB | 4.14 KB |
+| spritesheet_creator | 5.07 KB | 0.98 KB |
+| spritesheet_friend | 5.59 KB | 0.97 KB |
+| spritesheet_recruiter | 5.97 KB | 1.01 KB |
+| **Total** | **31.19 KB** | **7.98 KB** |
+
+**Result: approximately 74.4% reduction in total image file size.**
+
+Lossless compression was used to preserve image quality and transparency.
+
+#### 3. Font Optimization
+
+The original `Copyduck.ttf` font was converted to `Copyduck.woff2`.
+
+The font references were updated in the application:
+
+- Updated the `@font-face` declaration to use WOFF2.
+- Configured `font-display: swap`.
+- Kept the font preload in `index.html`.
+- Corrected the font resource reference to prevent failed requests.
+
+The font was tested in Chrome DevTools, confirming that the WOFF2 file loads successfully.
+
+#### 4. Loading Strategy
+
+Resource loading was reviewed to avoid unnecessary downloads.
+
+- Audio loading is deferred until user interaction.
+- Assets required by the initial interface remain available immediately.
+- Game maps and spritesheets are loaded when the game experience is initialized.
+
+### Lighthouse Results
+
+Performance was evaluated before and after the optimizations using Google Lighthouse.
+
+Tests were performed separately for desktop and mobile environments.
+
+| Environment | Before | After |
+|---|---:|---:|
+| Desktop Performance | 100 | 100 |
+| Mobile Performance | 85 | 97 |
+
+### Validation
+
+After implementing the optimizations, the following checks were performed:
+
+- Verified that the application references the MP3 audio file instead of WAV.
+- Confirmed that audio loading is deferred until interaction.
+- Checked that the updated image references use WebP.
+- Verified that the WOFF2 font loads successfully.
+- Checked the browser Network panel for failed resource requests.
+- Tested audio playback and visual appearance.
+- Generated a production build successfully using Vite.
+
+**Production build command:**
+
+```bash
+npm run build
+```
+
+The build completed successfully. Vite displayed a warning about the JavaScript bundle exceeding 500 kB after minification. This does not prevent the production build from completing and remains a possible future optimization through code splitting.
+
 ## Getting Started
 
 ### Prerequisites
