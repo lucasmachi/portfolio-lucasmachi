@@ -435,11 +435,11 @@ function Game({ perfil = 'friend' }) {
             Object.values(teclas).forEach((tecla) => tecla.reset())
           }
 
-          window.addEventListener('keydown', aoPressionarE)
+          window.addEventListener('keydown', aoPressionarE, true)
           window.addEventListener('blur', soltarTeclas)
 
           this.events.once('shutdown', () => {
-            window.removeEventListener('keydown', aoPressionarE)
+            window.removeEventListener('keydown', aoPressionarE, true)
             window.removeEventListener('blur', soltarTeclas)
           })
 
